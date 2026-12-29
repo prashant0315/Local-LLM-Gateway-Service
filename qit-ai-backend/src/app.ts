@@ -23,7 +23,7 @@ export function createApp(config: AppConfig, providerOverride?: AIProvider): Exp
       origin: config.allowedOrigins
     })
   );
-  app.use(express.json({ limit: "10mb" }));
+  app.use(express.json({ limit: "1mb" }));
 
   app.get("/api/v1/health", (_req: Request, res: Response) => {
     res.json({

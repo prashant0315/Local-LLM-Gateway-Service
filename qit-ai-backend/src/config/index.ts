@@ -7,10 +7,10 @@ const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().positive().default(5000),
   AI_PROVIDER: z.enum(["ollama"]).default("ollama"),
-  AI_DEFAULT_MODEL: z.string().min(1).default("qwen3:4b"),
+  AI_DEFAULT_MODEL: z.string().min(1).default("qwen3:4b-instruct"),
   AI_APPROVED_MODELS: z
     .string()
-    .default("qwen3:4b")
+    .default("qwen3:4b-instruct")
     .transform((val) =>
       val
         .split(",")
