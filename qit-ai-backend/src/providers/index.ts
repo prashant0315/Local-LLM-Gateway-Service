@@ -10,7 +10,8 @@ export function createAIProvider(config: AppConfig): AIProvider {
         defaultModel: config.aiDefaultModel,
         defaultTemperature: config.aiDefaultTemperature,
         maxOutputTokens: config.aiMaxOutputTokens,
-        timeoutMs: config.ollamaRequestTimeoutMs
+        timeoutMs: config.ollamaRequestTimeoutMs,
+        keepAlive: config.ollamaKeepAlive
       });
     default:
       throw new Error(`Unsupported AI provider: ${String(config.aiProvider)}`);

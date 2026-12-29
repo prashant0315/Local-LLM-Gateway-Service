@@ -31,7 +31,7 @@ export function createApp(config: AppConfig, providerOverride?: AIProvider): Exp
       data: {
         service: "QIT AI Backend",
         status: "running",
-        provider: config.aiProvider
+        provider: "QIT"
       },
       requestId: res.locals.requestId
     });

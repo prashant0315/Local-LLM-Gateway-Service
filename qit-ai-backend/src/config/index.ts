@@ -19,6 +19,12 @@ const envSchema = z.object({
     ),
   OLLAMA_BASE_URL: z.string().url().default("http://127.0.0.1:11434"),
   OLLAMA_REQUEST_TIMEOUT_MS: z.coerce.number().int().positive().default(120000),
+  OLLAMA_KEEP_ALIVE: z
+    .string()
+    .trim()
+    .min(1)
+    .default("30m")
+    .transform((val): string | number => (/^-?\d+$/.test(val) ? Number(val) : val)),
   AI_MAX_MESSAGES: z.coerce.number().int().positive().default(30),
   AI_MAX_INPUT_CHARS: z.coerce.number().int().positive().default(30000),
   AI_MAX_OUTPUT_TOKENS: z.coerce.number().int().positive().default(2048),
@@ -44,6 +50,7 @@ export interface AppConfig {
   aiApprovedModels: string[];
   ollamaBaseUrl: string;
   ollamaRequestTimeoutMs: number;
+  ollamaKeepAlive: string | number;
   aiMaxMessages: number;
   aiMaxInputChars: number;
   aiMaxOutputTokens: number;
@@ -71,6 +78,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     aiApprovedModels: data.AI_APPROVED_MODELS,
     ollamaBaseUrl: data.OLLAMA_BASE_URL,
     ollamaRequestTimeoutMs: data.OLLAMA_REQUEST_TIMEOUT_MS,
+    ollamaKeepAlive: data.OLLAMA_KEEP_ALIVE,
     aiMaxMessages: data.AI_MAX_MESSAGES,
     aiMaxInputChars: data.AI_MAX_INPUT_CHARS,
     aiMaxOutputTokens: data.AI_MAX_OUTPUT_TOKENS,

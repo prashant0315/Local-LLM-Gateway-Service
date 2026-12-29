@@ -5,7 +5,7 @@ const config = loadConfig();
 const app = createApp(config);
 
 const server = app.listen(config.port, () => {
-  console.log(`QIT AI Backend running on port ${config.port} (provider: ${config.aiProvider})`);
+  console.log(`QIT AI Backend running on port ${config.port} (provider: ${"QIT"})`);
 });
 
 function shutdown(signal: string): void {

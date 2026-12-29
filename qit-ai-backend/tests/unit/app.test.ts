@@ -13,6 +13,7 @@ const testConfig: AppConfig = {
   aiApprovedModels: ["qwen3:4b"],
   ollamaBaseUrl: "http://127.0.0.1:11434",
   ollamaRequestTimeoutMs: 5000,
+  ollamaKeepAlive: "30m",
   aiMaxMessages: 30,
   aiMaxInputChars: 30000,
   aiMaxOutputTokens: 2048,
